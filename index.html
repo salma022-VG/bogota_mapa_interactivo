@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Bogotá — Arriendos & Ventas</title>
+  <meta name="description"
+    content="Visualización interactiva del comportamiento de arriendos y ventas en los barrios de Bogotá." />
+
+  <!-- Fonts: Ramaraja (serif narrative) + Roboto Mono (UI) — matching Stockholm-19 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Ramaraja&family=Roboto+Mono:wght@200;300;400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- MapLibre GL -->
+  <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+
+  <!-- Deck.gl -->
+  <script src="https://unpkg.com/deck.gl@8.9.35/dist.min.js"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════ HEADER ═══════════ -->
+  <header id="header">
+    <div class="header-title">Bogotá<span class="header-dash">—</span>19</div>
+    <div class="header-logos">
+      <span class="header-logo-text">Universidad Nacional</span>
+      <span class="header-logo-sep">|</span>
+      <span class="header-logo-text">Alcaldía de Bogotá</span>
+      <span class="header-logo-sep">|</span>
+      <span class="header-logo-text">Datos Abiertos</span>
+      <button class="info-btn" id="info-btn" aria-label="Información">i</button>
+    </div>
+  </header>
+
+  <!-- ═══════════ MAIN CONTAINER ═══════════ -->
+  <div id="app">
+
+    <!-- Map (full viewport) -->
+    <div id="map"></div>
+    <div id="deck-canvas"></div>
+
+    <!-- Narrative Panel (left side) -->
+    <div class="narrative-panel" id="narrative-panel">
+      <div class="narrative-content" id="narrative-content">
+        <p class="narrative-text" id="narrative-text">
+          Para entender la dinámica inmobiliaria de Bogotá, analizamos los precios
+          de <strong>arriendo</strong> y <strong>venta</strong> por m² en 20 barrios de la ciudad,
+          revelando las profundas diferencias entre el norte y el sur.
+        </p>
+      </div>
+      <div class="narrative-buttons" id="narrative-buttons">
+        <button class="ghost-btn" id="btn-prev">PREVIOUS</button>
+        <button class="ghost-btn" id="btn-next">NEXT</button>
+      </div>
+    </div>
+
+    <!-- Legend (bottom right) -->
+    <div class="map-legend" id="map-legend">
+      <div class="legend-title" id="legend-title">Arriendo por m²</div>
+      <div class="legend-scale">
+        <span class="legend-label">menor</span>
+        <div class="legend-gradient" id="legend-gradient"></div>
+        <span class="legend-label">mayor</span>
+      </div>
+    </div>
+
+    <!-- View Toggle (Top / Perspective) -->
+    <div class="view-toggle" id="view-toggle">
+      <button class="view-btn" id="btn-top">Top</button>
+      <button class="view-btn active" id="btn-perspective">Perspective</button>
+    </div>
+
+    <!-- Bottom Timeline Strip -->
+    <div class="timeline-strip" id="timeline-strip">
+      <div class="timeline-chart-container">
+        <canvas id="timelineChart"></canvas>
+      </div>
+      <div class="timeline-stats" id="timeline-stats">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Info modal -->
+  <div class="info-modal" id="info-modal">
+    <div class="info-modal-content">
+      <button class="info-close" id="info-close">&times;</button>
+      <h2>Sobre este proyecto</h2>
+      <p>Visualización interactiva del comportamiento de arriendos y ventas en los barrios de Bogotá, Colombia. Los
+        datos son simulados con base en tendencias reales del mercado inmobiliario 2020–2025.</p>
+      <p class="info-tech">MapLibre GL · Deck.gl · Chart.js</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
